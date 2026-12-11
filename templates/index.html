@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse | Public Grievance Portal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">CivicPulse</a>
+    <div class="nav-links">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/report">Report Issue</a>
+      <a href="/track">Track Status</a>
+      <a href="/admin">Authority Portal</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Report Local Civic Issues. Track Real Resolution.</h1>
+      <p>Help keep your ward clean and safe by reporting potholes, garbage dumps, drainage blocks, and water leaks with GPS proof.</p>
+      <a href="/report" class="btn btn-light">+ Report a Civic Issue</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card"><div>Total Reported</div><div class="stat-num" id="stat-total">0</div></div>
+      <div class="card"><div>In Progress</div><div class="stat-num" id="stat-progress">0</div></div>
+      <div class="card"><div>Resolved</div><div class="stat-num" id="stat-resolved">0</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3 style="margin-bottom: 0.75rem;">Live Ward Issue Map</h3>
+      <div id="feed-map"></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <h2>Recent Public Grievances</h2>
+      <select id="filter-status" style="max-width:220px;">
+        <option value="">All Statuses</option>
+        <option value="Submitted">Submitted</option>
+        <option value="Verified">Verified</option>
+        <option value="InProgress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div class="issue-list" id="issue-list"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

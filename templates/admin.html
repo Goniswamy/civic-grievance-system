@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authority Portal | CivicPulse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">CivicPulse</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/report">Report Issue</a>
+      <a href="/track">Track Status</a>
+      <a href="/admin" class="active">Authority Portal</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2>Municipal Authority Resolution Panel</h2>
+      <p style="color:var(--muted); margin-bottom:0.75rem;">Demo Passcode: <code>admin123</code></p>
+      <input type="password" id="admin-key" value="admin123" style="max-width:260px;" placeholder="Enter Admin Passcode" />
+    </div>
+
+    <div class="issue-list" id="admin-issue-list"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

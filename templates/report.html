@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Issue | CivicPulse</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">CivicPulse</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/report" class="active">Report Issue</a>
+      <a href="/track">Track Status</a>
+      <a href="/admin">Authority Portal</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2 style="margin-bottom: 1rem;">Submit a Public Grievance</h2>
+      <form id="report-form" enctype="multipart/form-data">
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label>Your Full Name *</label>
+              <input type="text" name="citizen_name" required placeholder="e.g., Adarsh B" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" name="phone" required placeholder="e.g., 9876543210" />
+            </div>
+            <div class="form-group">
+              <label>Issue Category *</label>
+              <select name="category" required>
+                <option value="Pothole / Road Damage">Pothole / Road Damage</option>
+                <option value="Garbage Dump / Uncollected Waste">Garbage Dump / Uncollected Waste</option>
+                <option value="Drainage / Water Logging">Drainage / Water Logging</option>
+                <option value="Water Pipeline Leakage">Water Pipeline Leakage</option>
+                <option value="Damaged Footpath / Public Property">Damaged Footpath / Public Property</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ward / Locality Name *</label>
+              <input type="text" name="ward" required placeholder="e.g., Yelahanka Ward 4" />
+            </div>
+            <div class="form-group">
+              <label>Issue Description *</label>
+              <textarea name="description" rows="3" required placeholder="Describe exact landmark and severity..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Upload Issue Photo (Before)</label>
+              <input type="file" name="before_image" accept="image/*" />
+            </div>
+          </div>
+
+          <div>
+            <label>Pin Exact Location on Map (or Use GPS)</label>
+            <button type="button" id="gps-btn" class="btn btn-outline" style="margin-bottom:0.6rem;">Use My Current GPS Location</button>
+            <div id="map"></div>
+            <div class="grid-2" style="margin-top:0.75rem;">
+              <div class="form-group">
+                <label>Latitude</label>
+                <input type="text" id="latitude" name="latitude" readonly />
+              </div>
+              <div class="form-group">
+                <label>Longitude</label>
+                <input type="text" id="longitude" name="longitude" readonly />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Grievance</button>
+      </form>
+      <div id="form-feedback"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
